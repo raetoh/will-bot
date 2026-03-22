@@ -3,8 +3,10 @@ const bodyParser = require("body-parser");
 const axios = require("axios");
 const { GoogleAuth } = require("google-auth-library");
 const auth = new GoogleAuth({
-  keyFile: "./service-account.json",
+const auth = new GoogleAuth({
+  credentials: JSON.parse(process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON),
   scopes: "https://www.googleapis.com/auth/cloud-platform",
+});
 });
 
 
